@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Around The World</title>
+        <link rel="icon" type="images/favicon.png" href="/images/favicon.png">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <h1 id="title">Hey AIESEC!</h1>
+        <div class="input-row">
+            <div class="input-group">
+                <h3>Access Token</h3>
+                <input type="password" id="aiesec_token" name="aiesec_token" placeholder="Insert AIESEC access token">
+            </div>
+            <div class="input-group">
+                <h3>Product</h3>
+                <input type="name" id="product_name" name="product_name" placeholder="Insert Product Name">
+            </div>
+            <div class="input-group">
+                <h3>Status</h3>
+                <input type="name" id="exchange_status" name="exchange_status" placeholder="Insert Exchange Status">
+            </div>
+            <div class="input-group">
+                <h3>LC</h3>
+                <input type="text" id="lc_name" name="lc_name" placeholder="Insert LC Name">
+            </div>
+            <div class="input-group">
+                <h3>Start Date</h3>
+                <input type="date" id="start_date" name="start_date" placeholder="Insert Start Date">
+            </div>
+            <div class="input-group">
+                <h3>End Date</h3>
+                <input type="date" id="end_date" name="end_date" placeholder="Insert End Date">
+            </div>
+            <button id="submitBtn">Submit</button>
+        </div>
+        <div class="graph-view">
+        </div>
+        <script src="app.js"></script>
+    </body>
+</html>

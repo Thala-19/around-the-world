@@ -1,0 +1,18 @@
+.input-row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+}
+
+.input-group{
+    display: flex;
+    flex-direction: column;
+}
+
+.graph-view{
+    border: 2px solid crimson;
+    min-height: 500px;
+    margin-top: 32px;
+    border-radius: 6px;
+}
