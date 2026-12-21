@@ -2,7 +2,8 @@
 // Generated CSV Export Code - JavaScript
 // Generated from URL: https://expa.aiesec.org/analytics/e2e?filters[status]=approved&filters[host_entity]=2871&filters[time_period][from]=2025-02-01&filters[time_period][to]=2026-01-31&filters[home_entity]=1630&filters[products]=8
 async function exportCustomizedAnalyticsCSV() {
-  const AIESEC_TOKEN = process.env.AIESEC_TOKEN;
+  // HARDCODED CONFIGURATION - Update these values
+  const AIESEC_TOKEN = 'QHTF2vvhw8NzVb1f5gSZ0a23KIAa8RxHR90Qq6jOY-M'; // Automatically provided by authentication
   const ANALYTICS_BASE_URL = 'https://analytics.api.aiesec.org/v2/applications/analyze.json';
   
   console.log('E2E Analytics Export started at:', new Date().toISOString());
@@ -72,10 +73,10 @@ async function exportCustomizedAnalyticsCSV() {
 
   try {
     if (!AIESEC_TOKEN || AIESEC_TOKEN === 'YOUR_AIESEC_TOKEN') {
-      throw new Error('Set AIESEC_TOKEN in .env or the environment before running this script');
+      throw new Error('Please update AIESEC_TOKEN with your actual token or authenticate via the web interface');
     }
 
-    console.log('Making API request with configured parameters...');
+    console.log('Making API request with hardcoded parameters...');
 
     const apiUrl = new URL(ANALYTICS_BASE_URL);
     Object.entries(QUERY_PARAMS).forEach(([key, value]) => {
@@ -244,16 +245,24 @@ async function exportCustomizedAnalyticsCSV() {
       }).join(',')
     ).join('\n');
 
-    const filename = `e2e-analytics-export-${new Date().toISOString().split('T')[0]}.csv`;
-    const { writeFile } = await import('node:fs/promises');
-    await writeFile(filename, csvContent, 'utf8');
+    // Download CSV
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `e2e-analytics-export-${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 
-    console.log(`CSV export completed successfully: ${filename}`);
+    console.log('CSV export completed successfully!');
     console.log('Preview of data structure:', dataMatrix);
+    alert('CSV exported successfully!');
     
   } catch (error) {
     console.error('Error during CSV export:', error);
-    process.exitCode = 1;
+    alert(`Export failed: ${error.message}`);
   }
 }
 
