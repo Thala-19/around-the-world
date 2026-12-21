@@ -3,7 +3,7 @@
 // Generated from URL: https://expa.aiesec.org/analytics/e2e?filters[status]=approved&filters[host_entity]=2871&filters[time_period][from]=2025-02-01&filters[time_period][to]=2026-01-31&filters[home_entity]=1630&filters[products]=8
 async function exportCustomizedAnalyticsCSV() {
   // HARDCODED CONFIGURATION - Update these values
-  const AIESEC_TOKEN = 'QHTF2vvhw8NzVb1f5gSZ0a23KIAa8RxHR90Qq6jOY-M'; // Automatically provided by authentication
+  const AIESEC_TOKEN = AIESEC_TOKEN; // Automatically provided by authentication
   const ANALYTICS_BASE_URL = 'https://analytics.api.aiesec.org/v2/applications/analyze.json';
   
   console.log('E2E Analytics Export started at:', new Date().toISOString());
