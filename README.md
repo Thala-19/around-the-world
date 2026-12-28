@@ -4,13 +4,13 @@
 A web app providing a graph view and analytics export tool for AIESEC EXPA. It accepts an AIESEC access token, local committee (LC) ID, product, exchange status, and date range, then queries the AIESEC Analytics API and GIS GraphQL API to retrieve committee names and end-to-end (E2E) application analytics.
 
 ## Repository Structure
-- `index.html` — Web interface with inputs for Access Token, LC, Product, Status, Start Date, and End Date, plus a graph view container.
-- `styles.css` — Styling for the web interface.
-- `app.js` — Connects the form submit button to `exportCustomizedAnalytics` in `e2ec.js`.
-- `e2ec.js` — Parameterized E2E analytics export module that fetches data from the AIESEC APIs and builds a home-to-host data matrix.
-- `e2e.js` — Standalone E2E analytics script.
-- `performance.js` — Performance analytics script.
-- `package.json` / `package-lock.json` — Node.js dependencies (`get-graphql-schema`, `graphql`).
+- `index.html` : Web interface with inputs for Access Token, LC, Product, Status, Start Date, and End Date, plus a graph view container.
+- `styles.css` : Styling for the web interface.
+- `app.js` : Connects the form submit button to `exportCustomizedAnalytics` in `e2ec.js`.
+- `e2ec.js` : Parameterized E2E analytics export module that fetches data from the AIESEC APIs and builds a home-to-host data matrix.
+- `e2e.js` : Standalone E2E analytics script.
+- `performance.js` : Performance analytics script.
+- `package.json` / `package-lock.json` : Node.js dependencies (`get-graphql-schema`, `graphql`).
 
 ## Requirements
 - A modern web browser with ES module support.
