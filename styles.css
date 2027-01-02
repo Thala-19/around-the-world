@@ -254,8 +254,10 @@ button#submitBtn:disabled {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+  background-size: 24px 24px;
   min-height: 540px;
-  padding: 16px 20px;
+  padding: 20px 20px;
 }
 
 .graph-hint {

@@ -16,10 +16,6 @@
         <h1 id="title">AIESEC E2E Terminal</h1>
         <span class="terminal-meta">Mobility corridors</span>
       </div>
-      <div class="corridor-legend" aria-label="Corridor flow legend">
-        <span class="legend-item"><i class="legend-swatch incoming"></i>Incoming</span>
-        <span class="legend-item"><i class="legend-swatch outgoing"></i>Outgoing</span>
-      </div>
     </header>
 
     <form class="input-row" aria-label="Corridor query parameters" onsubmit="return false;">
@@ -76,6 +72,10 @@
     <nav id="breadcrumbBar" class="breadcrumb-bar" aria-label="Entity hierarchy"></nav>
 
     <section class="graph-view" id="graphView" aria-label="Corridor Sankey view">
+      <div class="corridor-legend" aria-label="Corridor flow legend">
+        <span class="legend-item"><i class="legend-swatch incoming"></i>Incoming</span>
+        <span class="legend-item"><i class="legend-swatch outgoing"></i>Outgoing</span>
+      </div>
       <div class="graph-hint" id="graphHint"></div>
       <div id="sankeyRoot" class="empty-state">Select a committee, programme, status, and date window to load corridors</div>
     </section>

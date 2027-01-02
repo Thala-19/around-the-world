@@ -404,7 +404,7 @@ function renderSankey(payload, params) {
     .attr('d', d3.sankeyLinkHorizontal())
     .attr('fill', 'none')
     .attr('stroke', (d) => (d.role === 'incoming' ? '#F89254' : '#38bdf8'))
-    .attr('stroke-opacity', 0.45)
+    .attr('stroke-opacity', 0.65)
     .attr('stroke-width', (d) => Math.max(2, d.width));
 
   // Nodes
@@ -428,9 +428,8 @@ function renderSankey(payload, params) {
     .attr('width', (d) => d.x1 - d.x0)
     .attr('rx', 3)
     .attr('fill', (d) =>
-      d.role === 'incoming' ? '#F89254' : d.role === 'outgoing' ? '#38bdf8' : '#1e293b'
+      d.role === 'incoming' ? '#F89254' : d.role === 'outgoing' ? '#38bdf8' : '#FBE1B5'
     )
-    .attr('stroke', '#0f172a');
 
   node.append('text')
     .attr('x', (d) => (d.role === 'incoming' ? d.x0 - 8 : d.role === 'outgoing' ? d.x1 + 8 : (d.x0 + d.x1) / 2))
