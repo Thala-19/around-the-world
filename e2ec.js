@@ -100,6 +100,7 @@ export async function exportCustomizedAnalytics(aiesec_token, home_entity_id, ho
     }
 
     const result = await response.json();
+    console.log('Returned JSON structure:', JSON.stringify(result, null, 2));
     
     // Check if response structure exists
     if (!result.analytics) {

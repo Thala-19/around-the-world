@@ -1,43 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width">
-        <title>Around The World</title>
-        <link rel="icon" type="images/favicon.png" href="/images/favicon.png">
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        <h1 id="title">Hey AIESEC!</h1>
-        <div class="input-row">
-            <div class="input-group">
-                <h3>Access Token</h3>
-                <input type="password" id="aiesec_token" name="aiesec_token" placeholder="Insert AIESEC access token">
-            </div>
-            <div class="input-group">
-                <h3>LC</h3>
-                <input type="text" id="lc_name" name="lc_name" placeholder="Insert LC Name">
-            </div>
-            <div class="input-group">
-                <h3>Product</h3>
-                <input type="name" id="product_name" name="product_name" placeholder="Insert Product Name">
-            </div>
-            <div class="input-group">
-                <h3>Status</h3>
-                <input type="name" id="exchange_status" name="exchange_status" placeholder="Insert Exchange Status">
-            </div>
-            <div class="input-group">
-                <h3>Start Date</h3>
-                <input type="date" id="start_date" name="start_date" placeholder="Insert Start Date">
-            </div>
-            <div class="input-group">
-                <h3>End Date</h3>
-                <input type="date" id="end_date" name="end_date" placeholder="Insert End Date">
-            </div>
-            <button id="submitBtn">Submit</button>
-        </div>
-        <div class="graph-view">
-        </div>
-        <script type="module" src="app.js"></script>
-    </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIESEC E2E Terminal</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="terminal-header">
+      <div class="terminal-title-group">
+        <h1 id="title">AIESEC E2E Terminal</h1>
+        <span class="terminal-meta">Mobility corridors</span>
+      </div>
+      <div class="corridor-legend" aria-label="Corridor flow legend">
+        <span class="legend-item"><i class="legend-swatch incoming"></i>Incoming</span>
+        <span class="legend-item"><i class="legend-swatch outgoing"></i>Outgoing</span>
+      </div>
+    </header>
+
+    <form class="input-row" aria-label="Corridor query parameters" onsubmit="return false;">
+      <div class="input-group input-group--token">
+        <label for="aiesec_token">Access token</label>
+        <input type="password" id="aiesec_token" placeholder="Paste token" autocomplete="off" />
+      </div>
+
+      <div class="input-group input-group--entity">
+        <label for="lc_select">Entity</label>
+        <select id="lc_select">
+          <option value="">Select entity</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="product_select">Programme</label>
+        <select id="product_select">
+          <option value="">Select programme</option>
+          <option value="7">GV</option>
+          <option value="8">GTa</option>
+          <option value="9">GTe</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="status_select">Status</label>
+        <select id="status_select">
+          <option value="">Select status</option>
+          <option value="applied">Applied</option>
+          <option value="accepted">Accepted</option>
+          <option value="approved">Approved</option>
+          <option value="realized">Realized</option>
+          <option value="finished">Finished</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+
+      <div class="input-group input-group--date">
+        <label for="start_date">Start date</label>
+        <input type="date" id="start_date" />
+      </div>
+
+      <div class="input-group input-group--date">
+        <label for="end_date">End date</label>
+        <input type="date" id="end_date" />
+      </div>
+
+      <div class="input-action">
+        <button id="submitBtn" type="submit" disabled>Run query</button>
+      </div>
+    </form>
+
+    <nav id="breadcrumbBar" class="breadcrumb-bar" aria-label="Entity hierarchy"></nav>
+
+    <section class="graph-view" id="graphView" aria-label="Corridor Sankey view">
+      <div class="graph-hint" id="graphHint"></div>
+      <div id="sankeyRoot" class="empty-state">Select a committee, programme, status, and date window to load corridors</div>
+    </section>
+  </div>
+
+  <div id="contextMenu" class="context-menu" role="menu">
+    <button id="expandEntityBtn" type="button" role="menuitem">Expand to sub-entities</button>
+  </div>
+
+  <div id="errorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
+    <div class="modal-card">
+      <h3 id="errorModalTitle">Request error</h3>
+      <p id="errorModalMsg"></p>
+      <div class="modal-actions">
+        <button id="errorCloseBtn" type="button">Close</button>
+        <button id="errorRefreshBtn" type="button" class="primary">Refresh and retry</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
 </html>
